@@ -19,7 +19,14 @@ Keep the command after `--` in single quotes so `$VAR` expands inside peekaboo, 
 macOS only (secrets live in the Keychain).
 
 ```bash
-cargo install --git https://github.com/pnisarg/peekaboo   # or: cargo install --path .
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/pnisarg/peekaboo/releases/latest/download/peekaboo-installer.sh | sh
+```
+
+Installs to `~/.cargo/bin`. Or build from source: `cargo install --locked --git https://github.com/pnisarg/peekaboo`.
+
+Then:
+
+```bash
 peekaboo install claude   # UserPromptSubmit / PreToolUse / SessionStart hooks in ~/.claude/settings.json
 peekaboo install codex    # same hooks in ~/.codex/hooks.json (Codex asks to trust them)
 peekaboo install pi       # ~/.pi/agent/extensions/peekaboo.ts (also redacts every tool result)

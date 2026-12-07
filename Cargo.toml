@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Let agents use secrets without seeing them; clean up secrets that already leaked"
 license = "Apache-2.0"
+repository = "https://github.com/pnisarg/peekaboo"
 publish = false
 
 [dependencies]
@@ -24,3 +25,12 @@ walkdir = "2"
 
 [dev-dependencies]
 tempfile = "3"
+
+[package.metadata.dist]
+# publish = false keeps it off crates.io; still build release binaries
+dist = true
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
